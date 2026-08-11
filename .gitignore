@@ -1,0 +1,35 @@
+# ---- macOS / editor junk ----------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+*~
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- experiment output ------------------------------------------------------
+# results/ is deliberately tracked: the paper states that the archived results
+# of every run and the trained models are available in this repository.
+# Only exploratory runs are ignored.
+results/scratch/
