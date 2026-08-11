@@ -1,0 +1,14 @@
+stage: smoke
+n_t_period: 101
+hidden_dim: 64
+mu_stab: 2.0
+rho_star_vdp: 0.05
+rho_star_sl: 0.30
+seed_vdp: 42
+seed_sl: 0
+epochs_vdp: 200
+epochs_sl: 200
+tube_radius: 0.2
+n_s_tube: 60
+n_r_tube: 9
+lambda_osc: 10.0

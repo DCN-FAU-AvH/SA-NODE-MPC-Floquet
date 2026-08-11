@@ -1,0 +1,17 @@
+stage: full
+eps: 0.5
+hidden_dim: 128
+epochs_per_window: 2000
+lr: 3.0e-3
+lr_step_size: 500
+lr_gamma: 0.7
+fit_weight: 100.0
+lambda_reg: 1.0e-4
+min_window_steps: 5
+max_segments: 12
+train_horizon_cap: 3.0
+seed: 42
+run_baselines: true
+grid_step: 1.0
+N_t: 101
+log_every: 500

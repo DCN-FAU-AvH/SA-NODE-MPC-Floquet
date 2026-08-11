@@ -1,0 +1,12 @@
+stage: smoke
+f1_stage: full
+n_seeds: 2
+epochs: 150
+n_periods: 20
+n_t_period: 101
+hidden_dim: 64
+mu_stab: 2.0
+rho_star_sl: 0.30
+rho_star_vdp: 0.05
+ic_offset: 0.2
+init: mean
