@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "dimensions": [
+    8,
+    16,
+    32
+  ],
+  "control_d": 16,
+  "width": 64,
+  "dt": 0.1,
+  "steps": 100,
+  "viscosity": 0.05,
+  "reference_h": 0.005,
+  "n_train": 2048,
+  "n_valid": 256,
+  "train_seed": 161803,
+  "valid_seed": 7102026,
+  "batch": 32,
+  "check": 500,
+  "block": 2000,
+  "updates": 24000,
+  "lr": 0.003,
+  "lr_step": 2000,
+  "lr_gamma": 0.55,
+  "clip": 5,
+  "solver": "rk4",
+  "epsilon": 0.1,
+  "fit_steps": 20,
+  "save_steps": [
+    2000,
+    4000,
+    8000,
+    16000,
+    20000,
+    24000
+  ],
+  "plateau": 0.02,
+  "reg": 0,
+  "weight": 100,
+  "batch_seed": 910000
+}

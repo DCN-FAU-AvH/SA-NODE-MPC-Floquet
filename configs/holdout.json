@@ -1,0 +1,23 @@
+{
+  "burgers_n": 256,
+  "burgers_seed": 1270119,
+  "osc_n": 512,
+  "osc_seed": 1920711,
+  "dt": 0.1,
+  "osc_steps": {
+    "pendulum": 600,
+    "duffing": 150
+  },
+  "burgers_steps": 100,
+  "dimensions": [
+    8,
+    16,
+    32
+  ],
+  "h": 0.005,
+  "nu": 0.05,
+  "high_d": 256,
+  "mesh_check_d": 128,
+  "space_tol": 0.001,
+  "time_tol": 5e-05
+}

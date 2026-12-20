@@ -1,4 +1,0 @@
-stage: smoke
-source_stage: smoke
-hidden_dim: 128
-eps: 0.5

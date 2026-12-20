@@ -1,4 +1,0 @@
-stage: full
-source_stage: full
-hidden_dim: 128
-eps: 0.5

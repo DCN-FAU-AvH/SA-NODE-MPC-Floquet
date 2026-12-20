@@ -1,0 +1,10 @@
+{
+  "n_seeds": 15,
+  "epochs": 1500,
+  "n_t_period": 101,
+  "hidden_dim": 64,
+  "mu_stab": 2.0,
+  "rho_star_sl": 0.3,
+  "rho_star_vdp": 0.05,
+  "launch_periods": 8
+}

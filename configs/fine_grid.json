@@ -1,0 +1,7 @@
+{
+  "base": "holdout",
+  "groups": 16,
+  "dimension": 512,
+  "spatial_tolerance": 0.001,
+  "temporal_tolerance": 5e-05
+}

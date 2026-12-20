@@ -1,0 +1,16 @@
+{
+  "substeps": [
+    1,
+    2,
+    4
+  ],
+  "noise": 0.01,
+  "repeats": 10,
+  "noise_seed": 2852,
+  "rtol_check": 1e-05,
+  "test": "holdout",
+  "parents": [
+    "osc_switch",
+    "osc_fixed"
+  ]
+}

@@ -1,5 +1,0 @@
-stage: full
-source_stage: full
-hidden_dim: 64
-ic_offset: 0.2
-n_periods_sweep: 8

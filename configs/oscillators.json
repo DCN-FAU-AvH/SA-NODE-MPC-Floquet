@@ -1,0 +1,66 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "width": 128,
+  "dt": 0.1,
+  "n_train": 512,
+  "n_valid": 128,
+  "train_seed": 117531,
+  "valid_seed": 217531,
+  "batch": 32,
+  "check": 250,
+  "block": 1000,
+  "updates": 8000,
+  "lr": 0.0015,
+  "lr_step": 1000,
+  "lr_gamma": 0.5,
+  "clip": 5,
+  "solver": "rk4",
+  "epsilon": 0.5,
+  "save_steps": [
+    2000,
+    4000,
+    6000,
+    8000
+  ],
+  "plateau": 0.02,
+  "reg": 0,
+  "weight": 100,
+  "batch_seed": 1257000,
+  "warm_steps": 2000,
+  "warm_batch": 256,
+  "warm_lr": 0.003,
+  "warm_decay": 0.6,
+  "warm_lr_step": 500,
+  "systems": {
+    "pendulum": {
+      "radius": 2,
+      "steps": 100,
+      "common_count": 8,
+      "fit_steps": 30
+    },
+    "duffing": {
+      "radius": 1.5,
+      "steps": 150,
+      "common_count": 2,
+      "fit_steps": 100
+    }
+  },
+  "horizons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+  ]
+}

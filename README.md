@@ -1,68 +1,111 @@
 # Long-Time Trajectory Approximation via SA-NODEs
 
-**SA-NODE-LT** implements two training strategies that keep semi-autonomous neural ODEs (SA-NODEs) accurate over long time horizons, where a single network trained once on $[0,T]$ carries an error certificate that deteriorates double exponentially in $T$. Both strategies avoid this barrier by resetting the state: the **model predictive** strategy partitions the horizon adaptively and restarts every window from observed data, and the **Floquet** strategy trains a time-periodic model whose learned Poincaré return map is driven toward contraction and then runs with no data at deployment. This repository provides a PyTorch implementation of both strategies together with the scripts that generate every figure and table of the paper.
+Numerical experiments for Ziqian Li and Nikolaos M. Matzakos,
+*Long-Time Trajectory Approximation via SA-NODEs: Model Predictive and Floquet Strategies*.
 
-The source code is for the paper: Z. Li, N. M. Matzakos. *Long-Time Trajectory Approximation via SA-NODEs: Model Predictive and Floquet Strategies*, 2026.
+This source distribution generates the initial conditions, numerical reference solutions,
+trained fields and evaluation data for Section 5. It contains no pretrained weights
+or precomputed results. To build the tables and figures, run the experiments first.
 
-## Installation
+The [original release](https://github.com/DCN-FAU-AvH/SA-NODE-MPC-Floquet/tree/54f0889f9a73e2c08102e16734d7a333dd860bb8)
+preserves the earlier training scripts and their original configurations.
 
-To get started, clone this repository and install the required dependencies. We recommend using a virtual environment. The required packages are written in the `requirements.txt` file. All experiments run on CPU.
+## Getting started
 
-## Usage
+Use Python 3.12 on Linux or macOS. Run all commands from this directory.
+The solvers and training routines run on the CPU.
 
-The whole pipeline is driven by one script, `./run_all.sh smoke` for a quick validation pass and `./run_all.sh full` for the paper-scale runs. Each experiment can also be run alone with its own configuration file, for instance `python experiments/run_P4_duffing.py --config configs/full/P4.yaml`. Results are written to `results/`, the figures to `figs/`, and every number quoted in the paper is emitted as a LaTeX macro into `generated/numbers.tex`.
-
-**(1) The model predictive strategy**
-
-```math
-\text{forced Duffing:}\quad \dot x_1 = x_2,\quad \dot x_2 = x_1 - x_1^3 + 0.1\cos(\pi t);
-\qquad
-\text{pendulum:}\quad \dot x_1 = x_2,\quad \dot x_2 = -\sin x_1 .
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python run.py --list
+python run.py --smoke
 ```
 
-- **Composite approximation of a forced Duffing equation:**
-  Run `run_P4_duffing.py` to train the composite model of Algorithm 3.1 against the monolithic baselines under a matched number of gradient steps (Section 5.2).
+The smoke test uses small training budgets under `results/smoke/`. It checks the
+training routines and output formats. Use full runs for scientific comparisons.
 
-- **Window count, tolerance, and the exponential barrier:**
-  Run `run_P1_pendulum.py`, `run_P2_NvsT.py` and `run_P3_eps_sweep.py` to exhibit the error growth of the monolithic baselines and to measure how the window count grows with the horizon and with the tolerance (Section 5.3).
+## Running the experiments
 
-- **Deployment without data resets:**
-  Run `run_P5_predicted_ic.py` to chain the archived windows from their own predictions instead of the true state, which is the predicted-IC deployment of Proposition 3.7.
+To run the entire study in dependency order and then generate the paper outputs, use
 
-- **Width budget:**
-  Run `run_W0_width.py` to sweep the width on a single fixed window and compare the realized decay with the $P^{-1/2}$ rate of Theorem 2.1.
-
-**(2) The Floquet strategy**
-
-```math
-\text{Stuart--Landau:}\quad \dot r = r\,(0.1 - r^2),\quad \dot\theta = 1;
-\qquad
-\text{van der Pol:}\quad \dot x_1 = x_2,\quad \dot x_2 = \mu\,(1-x_1^2)\,x_2 - x_1,\quad \mu = 0.5 .
+```sh
+python run.py all --workers 4
+python -m analysis.paper
 ```
 
-- **Certification ablation:**
-  Run `run_F1_certification.py` to train the two-by-two ablation over the time encoding and the Floquet loss, and to score every model by the spectral radius of its one-period stroboscopic monodromy (Section 5.4).
+Full training is computationally intensive. The three oscillator and Burgers
+training stages alone took about 65 CPU-hours in total on the original hardware.
+Each worker runs one case at a time with a single CPU thread. The default is one
+worker. Choose a worker count within your CPU and memory allocation.
 
-- **Orbital hypotheses and the launch phase:**
-  Run `run_F4_orbital.py` to measure, on the archived checkpoints, the two hypotheses of Theorem 4.22 and the effect of shifting the launch phase.
+To run just the Burgers study in a separate output directory, use
 
-- **Oscillation of the learned field:**
-  Run `run_F3_oscillation.py` to measure the $C^1$ oscillation $\eta$ that decides whether the reduction of Lemma 4.15 applies, and to compare the divergence surrogate with the full monodromy spectrum.
-
-- **Autonomous training, cold and warm started:**
-  Run `run_F0_autonomous.py` for the negative result, where training without the time encoding relaxes to an equilibrium on every seed, and `run_F5_warmstart.py` for the repair, which fine-tunes from the converged encoded weights and evaluates the certification chain of Corollary 4.18.
-
-- **Comparison of the two strategies:**
-  Run `run_C1_head2head.py` to place both strategies on the van der Pol oscillator over eight periods under one protocol (Section 5.5).
-
-## Citation
-
-If you use this project in your research, please cite us using the following BibTeX entry:
-
-```bibtex
-@article{LiMatzakos26,
-  title  = {Long-Time Trajectory Approximation via {SA-NODE}s: Model Predictive and {F}loquet Strategies},
-  author = {Li, Ziqian and Matzakos, Nikolaos M.},
-  year   = {2026}
-}
+```sh
+python run.py burgers_fit --root ../burgers_run --workers 4
+python run.py holdout --root ../burgers_run --workers 2
+python run.py fine_grid --root ../burgers_run --workers 4
+python run.py burgers_score --root ../burgers_run --workers 4
+python run.py burgers_grid --root ../burgers_run --workers 4
 ```
+
+Use `python run.py STAGE --list` to inspect the individual cases. All stages in
+one study must use the same `--root` (default `results/`). Existing stage directories
+are protected against overwriting. Choose a new root to repeat a study. For a full
+study under a custom root, pass the same `--root` to `python -m analysis.paper`.
+
+## Section 5
+
+| Section | Experiment | Stages in run order | Main outputs |
+| --- | --- | --- | --- |
+| 5.2 | Pendulum and forced Duffing | `replay`, `osc_fixed`, `osc_switch`, `holdout`, `osc_score` | Fig. 5.1 and Table 5.1 |
+| 5.3 | Sparse and noisy observations | Same oscillator runs | Table 5.2 |
+| 5.3 | Independent horizon fits, width and tolerance | `horizons`, `pendulum_checks` | Table 5.3 and sensitivity checks |
+| 5.4 | Forced viscous Burgers equation | `burgers_fit`, `holdout`, `fine_grid`, `burgers_score`, `burgers_grid` | Fig. 5.2 and Table 5.4 |
+| 5.5 | Clock encodings, launch phase and autonomous models | `encoding`, `autonomous` | Table 5.5 and supporting comparisons |
+| 5.5 | Paired van der Pol refits | `period_fit`, `period_score` | Fig. 5.3 and Table 5.6 |
+| 5.6 | Eight-period deployment comparison | `comparison` | Table 5.7 |
+
+Run `holdout` once per output root. It supplies independent reference trajectories
+to both oscillator and Burgers evaluations. The original grid and clock models
+are trained by `replay` and `encoding`. The autonomous transfer experiment reads
+the periodic weights produced by `encoding`.
+
+Each full stage writes the case order and settings to `manifest.json` and stores
+the numerical outputs in numbered directories. `completion.json` lists any
+failures and records file checksums. Inspect the case metrics, score files and
+trajectories in these directories. The analysis command reads completed stages
+and writes seven LaTeX tables, three PDF figures with PNG previews, and
+`paired_intervals.csv` to `results/paper/`. Use `--out` to change this destination.
+
+## Numerical conventions
+
+- Window peaks include the prediction immediately before each reset. Free and
+  reset deployments use the same fitted fields. Test trajectories are excluded
+  from training and checkpoint selection.
+- The Burgers solver evolves real Fourier coefficients by a dealiased
+  Fourier–Galerkin discretization. The training output step is 0.1. The table
+  and space–time figure use four RK4 substeps per output interval, giving 0.025.
+  The physical reference uses 256 real coefficients and is checked against 512.
+- The periodic training penalty uses a divergence integral. Stability is assessed
+  separately from the eigenvalues of the monodromy matrix.
+
+The revision calculations used CPU workers on FAU TinyFat with Python 3.9.23,
+NumPy 1.26.4, SciPy 1.13.1, PyTorch 2.8.0 and torchdiffeq 0.2.5.
+The local environment in [requirements.txt](requirements.txt) uses Python 3.12 and
+Matplotlib 3.11.2 for figure export. Floating-point differences can affect the
+trained fields and adaptive cuts. The Burgers timing column measures the local
+run and depends on the hardware.
+
+## Source layout
+
+- [configs/](configs/) contains the grids, seeds, training budgets and evaluation settings.
+- [experiments/](experiments/) contains the stage implementations used by [run.py](run.py).
+- [sanode/](sanode/) contains the fields, reference solvers, optimizers and diagnostics.
+- [baselines/](baselines/) contains the original window and periodic training routines.
+- [analysis/](analysis/) contains the table and figure generators.
+- [tests/](tests/) contains numerical tests for the solvers, training and deployment.
+
+The code is distributed under the [MIT license](LICENSE).

@@ -1,0 +1,12 @@
+{
+  "substeps": [
+    1,
+    2,
+    4
+  ],
+  "rtol_check": 1e-05,
+  "test": "holdout",
+  "parents": [
+    "burgers_fit"
+  ]
+}

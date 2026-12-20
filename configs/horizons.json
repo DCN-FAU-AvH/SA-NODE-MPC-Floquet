@@ -1,0 +1,42 @@
+{
+  "windows": {
+    "dt": 0.1,
+    "width": 128,
+    "epochs": 2000,
+    "lr": 0.003,
+    "lr_step": 500,
+    "lr_gamma": 0.7,
+    "loss_scale": 100,
+    "lambda_barron": 0.0001,
+    "min_steps": 5,
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "sweep": {
+    "horizons": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "check_horizons": [
+      20,
+      60
+    ],
+    "check_seed": 42,
+    "check_min_steps": 1,
+    "epsilon": 0.5,
+    "fit_horizon": 3
+  }
+}

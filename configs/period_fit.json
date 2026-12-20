@@ -1,0 +1,16 @@
+{
+  "validate_offset": 0.05,
+  "check": 100,
+  "block": 1000,
+  "earliest": 4000,
+  "cap": 10000,
+  "tolerance": 0.02,
+  "save_steps": [
+    1500,
+    3000,
+    4000,
+    6000,
+    8000,
+    10000
+  ]
+}

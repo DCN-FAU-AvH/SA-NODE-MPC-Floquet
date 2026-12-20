@@ -1,0 +1,14 @@
+{
+  "parent": "period_fit",
+  "primary": "valid",
+  "selectors": [
+    "valid",
+    "train",
+    "last",
+    "step_1500"
+  ],
+  "mesh_ratio": 2,
+  "closure_tol": 1e-08,
+  "return_tol": 1e-05,
+  "peak_tol": 0.001
+}
